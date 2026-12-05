@@ -15,7 +15,6 @@ echo ============================================================
 echo.
 
 set "COUNT=0"
-set "LAUNCHED=0"
 
 :: ============================================================
 :: APP LIST - CUSTOMIZE THIS SECTION
@@ -46,7 +45,7 @@ call :launch "notepad.exe"
 
 echo.
 echo ============================================================
-echo Launched %LAUNCHED% of %COUNT% application(s)
+echo Attempted to launch %COUNT% application(s)
 echo ============================================================
 echo.
 pause
@@ -59,11 +58,6 @@ exit /b 0
 set /A COUNT+=1
 set "APP=%~1"
 echo Launching: %APP%
-start "" "%APP%" 2>nul
-if %ERRORLEVEL%==0 (
-    set /A LAUNCHED+=1
-) else (
-    echo   [FAILED]
-)
+start "" "%APP%"
 timeout /t 1 /nobreak >nul
 goto :eof

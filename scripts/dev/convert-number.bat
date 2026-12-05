@@ -87,7 +87,7 @@ if /i "%INPUT_FORMAT%"=="bin" (
     set "CLEAN_VALUE=!CLEAN_VALUE:0B=!"
 )
 if /i "%INPUT_FORMAT%"=="oct" (
-    if "!INPUT_VALUE:~0,1!"=="0" if not "!INPUT_VALUE:~0,2!"=="0x" (
+    if "!INPUT_VALUE:~0,1!"=="0" if not "!INPUT_VALUE:~1!"=="" (
         set "CLEAN_VALUE=!INPUT_VALUE:~1!"
     )
 )
@@ -99,7 +99,8 @@ echo ============================================================
 echo.
 
 :: Run the embedded PowerShell code below (no temp .ps1 files needed)
-powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content -Raw '%~f0')"
+set "SELF=%~f0"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content -Raw -LiteralPath $env:SELF)"
 
 echo.
 exit /b %ERRORLEVEL%
