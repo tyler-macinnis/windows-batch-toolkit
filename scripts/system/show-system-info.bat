@@ -19,20 +19,9 @@ echo User Name      : %USERNAME%
 echo User Domain    : %USERDOMAIN%
 echo.
 
-echo --- Operating System ---
-systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"OS Build Type" /C:"Registered Owner" /C:"System Type"
-echo.
-
-echo --- Hardware ---
-systeminfo | findstr /B /C:"Total Physical Memory" /C:"Available Physical Memory"
-echo.
-wmic cpu get name /value
-wmic computersystem get manufacturer,model /value
-echo.
-
-echo --- Uptime ---
-for /F "tokens=2 delims==" %%T in ('wmic os get lastbootuptime /value 2^>nul') do set "LBT=%%T"
-echo Last Boot : %LBT:~0,4%-%LBT:~4,2%-%LBT:~6,2% %LBT:~8,2%:%LBT:~10,2%:%LBT:~12,2%
+echo --- Operating System and Hardware ---
+systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"OS Build Type" /C:"Registered Owner" /C:"System Boot Time" /C:"System Manufacturer" /C:"System Model" /C:"System Type" /C:"Total Physical Memory" /C:"Available Physical Memory"
+for /F "tokens=2*" %%A in ('reg query "HKLM\HARDWARE\DESCRIPTION\System\CentralProcessor\0" /v ProcessorNameString 2^>nul') do echo CPU:                       %%B
 echo.
 
 echo --- Environment ---

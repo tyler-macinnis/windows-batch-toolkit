@@ -13,8 +13,9 @@ echo Wi-Fi Profile Passwords
 echo ==================================================
 echo.
 
-for /F "tokens=2 delims=:" %%P in ('netsh wlan show profiles ^| findstr /C:"All User Profile"') do (
-    set "SSID=%%P"
+:: tokens=1* keeps SSIDs that contain a colon whole.
+for /F "tokens=1* delims=:" %%P in ('netsh wlan show profiles ^| findstr /C:"All User Profile"') do (
+    set "SSID=%%Q"
     set "SSID=!SSID:~1!"
     echo Profile: !SSID!
     netsh wlan show profile name="!SSID!" key=clear | findstr /C:"Key Content"
