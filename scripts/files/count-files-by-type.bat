@@ -46,7 +46,7 @@ sort "%TMPFILE%" > "%TMPFILE%.sorted"
 set "LAST_EXT="
 set /a COUNT=0
 for /F "usebackq delims=" %%E in ("%TMPFILE%.sorted") do (
-    if "%%E"=="!LAST_EXT!" (
+    if /I "%%E"=="!LAST_EXT!" (
         set /a COUNT+=1
     ) else (
         if not "!LAST_EXT!"=="" (

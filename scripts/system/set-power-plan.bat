@@ -27,14 +27,11 @@ echo.
 set /P "CHOICE=Select plan (1-3): "
 
 if "!CHOICE!"=="1" (
-    powercfg /setactive SCHEME_BALANCED
-    echo Switched to: Balanced
+    powercfg /setactive SCHEME_BALANCED && echo Switched to: Balanced
 ) else if "!CHOICE!"=="2" (
-    powercfg /setactive SCHEME_MIN
-    echo Switched to: High Performance
+    powercfg /setactive SCHEME_MIN && echo Switched to: High Performance
 ) else if "!CHOICE!"=="3" (
-    powercfg /setactive SCHEME_MAX
-    echo Switched to: Power Saver
+    powercfg /setactive SCHEME_MAX && echo Switched to: Power Saver
 ) else (
     echo Invalid option.
 )

@@ -13,7 +13,8 @@ net session >nul 2>&1
 if %errorlevel%==0 goto :elevated
 
 echo Requesting Administrator rights...
-powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+set "SELF=%~f0"
+powershell -NoProfile -Command "Start-Process -FilePath $env:SELF -Verb RunAs"
 exit /b 0
 
 :elevated

@@ -23,7 +23,13 @@ if /i not "%CONFIRM%"=="Y" (
 
 echo.
 echo Emptying Recycle Bin...
-PowerShell.exe -NoProfile -NonInteractive -Command "Clear-RecycleBin -Force -ErrorAction SilentlyContinue"
+:: Clear-RecycleBin errors on an already-empty bin, so check the item count instead.
+PowerShell.exe -NoProfile -NonInteractive -Command "Clear-RecycleBin -Force -ErrorAction SilentlyContinue; if ((New-Object -ComObject Shell.Application).NameSpace(10).Items().Count) { exit 1 }"
+if errorlevel 1 (
+    echo ERROR: Some items could not be deleted.
+    pause
+    exit /b 1
+)
 
 echo Recycle Bin emptied successfully.
 pause

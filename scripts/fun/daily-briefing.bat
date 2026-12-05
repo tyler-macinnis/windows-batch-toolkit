@@ -10,7 +10,8 @@ setlocal EnableExtensions
 ::                 code is embedded below and run from this .bat file.
 :: ============================================================
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content -Raw '%~f0')"
+set "SELF=%~f0"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content -Raw -LiteralPath $env:SELF)"
 
 pause
 exit /b 0

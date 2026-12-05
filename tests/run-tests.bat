@@ -22,6 +22,7 @@ call :check "hex FF"   "255"
 call :check "dec 255"  "FF"
 call :check "bin 1111" "15"
 call :check "oct 20"   "16"
+call :check "oct 0"    "Decimal:      0"
 
 echo.
 echo ==================================================

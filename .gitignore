@@ -3,3 +3,10 @@
 *.bak
 Thumbs.db
 Desktop.ini
+
+# Reports scripts write next to themselves (may hold MACs, host names, user paths)
+ipconfig-output.txt
+path-export-*.txt
+traceroute-*.txt
+large-files-report.txt
+directory-tree.txt
