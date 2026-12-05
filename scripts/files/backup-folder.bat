@@ -18,6 +18,9 @@ if "!SOURCE_DIR!"=="" (
 if "!DEST_DIR!"=="" (
     set /P "DEST_DIR=Enter destination folder: "
 )
+:: Drag-and-drop into the prompt adds quotes; strip them.
+if defined SOURCE_DIR set "SOURCE_DIR=!SOURCE_DIR:"=!"
+if defined DEST_DIR set "DEST_DIR=!DEST_DIR:"=!"
 
 echo Source      : !SOURCE_DIR!
 echo Destination : !DEST_DIR!
@@ -34,6 +37,13 @@ if not exist "!DEST_DIR!" (
 )
 
 robocopy "!SOURCE_DIR!" "!DEST_DIR!" /E /R:1 /W:1
+:: robocopy exit codes 8 and above mean some files were not copied.
+if errorlevel 8 (
+    echo.
+    echo ERROR: Backup FAILED. Some files were not copied. See robocopy output above.
+    pause
+    exit /b 1
+)
 
 echo.
 echo Backup complete.

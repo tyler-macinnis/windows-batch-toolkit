@@ -40,6 +40,13 @@ if /I not "%CONFIRM%"=="Y" (
 )
 
 git reset --soft HEAD~1
+if errorlevel 1 (
+    echo.
+    echo ERROR: Could not undo the commit. Nothing was changed.
+    if not "%REPO_DIR%"=="" popd
+    pause
+    exit /b 1
+)
 echo.
 echo Commit undone. Changes are now staged.
 echo.

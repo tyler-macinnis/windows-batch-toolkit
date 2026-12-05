@@ -10,7 +10,8 @@ setlocal EnableExtensions
 ::                 code is embedded below and run from this .bat file.
 :: ============================================================
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content -Raw '%~f0')"
+set "SELF=%~f0"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content -Raw -LiteralPath $env:SELF)"
 
 pause
 exit /b 0
@@ -54,7 +55,7 @@ Write-Host "    Computer: $computer"
 $os = Get-CimInstance Win32_OperatingSystem
 $totalRAM = [math]::Round($os.TotalVisibleMemorySize / 1MB)
 $freeRAM = [math]::Round($os.FreePhysicalMemory / 1MB)
-$usedRAM = $totalRAM - $freeRAM
+$usedRAM = [math]::Round(($os.TotalVisibleMemorySize - $os.FreePhysicalMemory) / 1MB)
 Write-Host "    Memory: $usedRAM GB used / $totalRAM GB total"
 
 # Disk

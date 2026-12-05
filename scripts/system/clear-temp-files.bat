@@ -8,6 +8,13 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: Notes         : Some locked files may be skipped.
 :: ============================================================
 
+:: Without TEMP the paths below become "\*" and would wipe the drive root.
+if not defined TEMP (
+    echo ERROR: TEMP is not set. Nothing was deleted.
+    pause
+    exit /b 1
+)
+
 echo Cleaning user temp directory...
 echo Target: %TEMP%
 echo.

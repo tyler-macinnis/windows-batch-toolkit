@@ -2,11 +2,13 @@
 setlocal EnableExtensions
 
 :: ============================================================
-:: Description   : Runs git gc --prune=now --aggressive on all Git repos under a directory.
+:: Description   : Runs git gc --aggressive on all Git repos under a directory.
 :: Usage         : gc-all-repos.bat [directory]
 ::                 If no directory is provided, uses the current working directory.
 :: Requirements  : Windows CMD, git
 :: Notes         : Aggressive GC can take a long time on large repos.
+::                 No --prune=now: it can corrupt a repo another process is
+::                 writing to, and destroys dropped stashes at once.
 :: ============================================================
 
 set "ROOT_DIR=%~1"
@@ -38,11 +40,11 @@ goto :summary
 :process_repo
 set /A REPOS_FOUND+=1
 echo --------------------------------------------------
-echo Optimizing: %~1
+for %%R in ("%~1") do echo Optimizing: %%~R
 echo --------------------------------------------------
 pushd "%~1"
 
-git gc --prune=now --aggressive
+git gc --aggressive
 if errorlevel 1 (
     echo FAILED: git gc reported an error.
     set /A REPOS_FAILED+=1
