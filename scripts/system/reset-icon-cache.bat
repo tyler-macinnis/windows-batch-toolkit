@@ -14,9 +14,8 @@ echo.
 echo Stopping Explorer...
 taskkill /im explorer.exe /f
 
-cd /d %userprofile%\appdata\local
-attrib -h -r -s iconcache.db
-del iconcache.db /q
+del /a /q "%localappdata%\IconCache.db" >nul 2>&1
+del /a /q "%localappdata%\Microsoft\Windows\Explorer\iconcache*.db" >nul 2>&1
 
 echo Starting Explorer...
 start %windir%\explorer.exe

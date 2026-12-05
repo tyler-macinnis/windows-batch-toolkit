@@ -54,7 +54,7 @@ Write-Host "    Computer: $computer"
 $os = Get-CimInstance Win32_OperatingSystem
 $totalRAM = [math]::Round($os.TotalVisibleMemorySize / 1MB)
 $freeRAM = [math]::Round($os.FreePhysicalMemory / 1MB)
-$usedRAM = $totalRAM - $freeRAM
+$usedRAM = [math]::Round(($os.TotalVisibleMemorySize - $os.FreePhysicalMemory) / 1MB)
 Write-Host "    Memory: $usedRAM GB used / $totalRAM GB total"
 
 # Disk

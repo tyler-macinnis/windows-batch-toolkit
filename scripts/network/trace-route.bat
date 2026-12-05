@@ -19,7 +19,12 @@ if "!TARGET!"=="" (
     exit /b 1
 )
 
-set "OUTPUT_FILE=%~dp0traceroute-!TARGET!.txt"
+:: Strip characters that are illegal in file names (e.g. ':' in IPv6 addresses)
+set "SAFE_TARGET=!TARGET!"
+set "SAFE_TARGET=!SAFE_TARGET::=_!"
+set "SAFE_TARGET=!SAFE_TARGET:/=_!"
+set "SAFE_TARGET=!SAFE_TARGET:\=_!"
+set "OUTPUT_FILE=%~dp0traceroute-!SAFE_TARGET!.txt"
 
 echo.
 echo Running traceroute to !TARGET!...
