@@ -39,7 +39,7 @@ goto :summary
 :process_repo
 set /A REPOS_FOUND+=1
 echo --------------------------------------------------
-echo Repo: %~1
+for %%R in ("%~1") do echo Repo: %%~R
 echo --------------------------------------------------
 pushd "%~1"
 
@@ -143,21 +143,21 @@ echo ==================================================
 echo.
 echo Up-to-date repos:
 if !REPOS_UP_TO_DATE! GTR 0 (
-    for /L %%I in (1,1,!REPOS_UP_TO_DATE!) do call echo   %%UP_TO_DATE_REPO_%%I%%
+    for /L %%I in (1,1,!REPOS_UP_TO_DATE!) do echo   !UP_TO_DATE_REPO_%%I!
 ) else (
     echo   None
 )
 echo.
 echo Updated repos:
 if !REPOS_UPDATED! GTR 0 (
-    for /L %%I in (1,1,!REPOS_UPDATED!) do call echo   %%UPDATED_REPO_%%I%%
+    for /L %%I in (1,1,!REPOS_UPDATED!) do echo   !UPDATED_REPO_%%I!
 ) else (
     echo   None
 )
 echo.
 echo Skipped repos:
 if !REPOS_SKIPPED! GTR 0 (
-    for /L %%I in (1,1,!REPOS_SKIPPED!) do call echo   %%SKIPPED_REPO_%%I%%
+    for /L %%I in (1,1,!REPOS_SKIPPED!) do echo   !SKIPPED_REPO_%%I!
 ) else (
     echo   None
 )

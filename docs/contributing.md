@@ -22,7 +22,8 @@
 3. Update the header
 4. Implement the logic
 5. Test it on Windows to verify it works as described
-6. Update `README.md` if needed
+6. Run `tests\run-tests.bat` to check scripts with real logic still pass
+7. Update `README.md` if needed
 
 ## Style Notes
 
