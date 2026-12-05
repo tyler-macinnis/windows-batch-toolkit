@@ -9,14 +9,14 @@ setlocal EnableExtensions
 :: ============================================================
 
 set "DRIVE=%~1"
+:: Remove colon if present (outside the if block, so the next line sees it)
+if defined DRIVE set "DRIVE=%DRIVE::=%"
 
 echo Launching Disk Cleanup...
 
 if "%DRIVE%"=="" (
     start cleanmgr
 ) else (
-    :: Remove colon if present
-    set "DRIVE=%DRIVE::=%"
     start cleanmgr /d %DRIVE%
 )
 

@@ -15,6 +15,8 @@ if "%FILE_PATH%"=="" (
     echo Enter file path:
     set /p "FILE_PATH="
 )
+:: Drag-and-drop into the prompt adds quotes; strip them.
+if defined FILE_PATH set "FILE_PATH=!FILE_PATH:"=!"
 
 if "%FILE_PATH%"=="" (
     echo No file specified. Exiting.

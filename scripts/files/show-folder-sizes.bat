@@ -23,7 +23,7 @@ echo Folder Sizes in: %TARGET_DIR%
 echo ==================================================
 echo.
 
-powershell -NoProfile -Command "Get-ChildItem -LiteralPath '%TARGET_DIR%' -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { $s = (Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum; if (-not $s) { $s = 0 }; '{0,15:N0} bytes   {1}' -f $s, $_.Name }"
+powershell -NoProfile -Command "Get-ChildItem -LiteralPath $env:TARGET_DIR -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { $s = (Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum; if (-not $s) { $s = 0 }; '{0,15:N0} bytes   {1}' -f $s, $_.Name }"
 
 echo.
 pause

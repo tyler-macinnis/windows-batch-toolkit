@@ -8,8 +8,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: Notes         : Flags entries that do not exist on disk. Timestamped output.
 :: ============================================================
 
-:: Build a timestamped output filename using wmic (locale-independent)
-for /F "tokens=2 delims==" %%I in ('wmic os get localdatetime /value 2^>nul') do set "LDT=%%I"
+:: Build a timestamped output filename (locale-independent; wmic is gone on Windows 11 24H2+)
+for /F %%I in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMddHHmmss"') do set "LDT=%%I"
 set "TIMESTAMP=!LDT:~0,8!_!LDT:~8,6!"
 set "OUTPUT_FILE=%~dp0path-export-!TIMESTAMP!.txt"
 

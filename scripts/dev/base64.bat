@@ -4,6 +4,7 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: ============================================================
 :: Description   : Encodes or decodes Base64 text.
 :: Usage         : Pass mode (encode/decode) and text, or run interactively.
+::                 Quote the text: CMD splits unquoted arguments on spaces and '='.
 :: Requirements  : Windows CMD, PowerShell
 :: Notes         : Result is copied to clipboard.
 :: ============================================================
@@ -37,16 +38,11 @@ if "%INPUT%"=="" (
 
 echo.
 
-if /i "%MODE%"=="encode" (
-    for /f "delims=" %%R in ('powershell -NoProfile -Command "[Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($env:INPUT))"') do set "RESULT=%%R"
-    echo Encoded:
-) else (
-    for /f "delims=" %%R in ('powershell -NoProfile -Command "[System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($env:INPUT))"') do set "RESULT=%%R"
-    echo Decoded:
-)
+if /i "%MODE%"=="encode" (echo Encoded:) else (echo Decoded:)
 
-echo %RESULT%
-echo %RESULT%| clip
+:: PowerShell prints and copies the result, so CMD never parses decoded text.
+powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; $u = [System.Text.Encoding]::UTF8; $r = if ($env:MODE -eq 'encode') { [Convert]::ToBase64String($u.GetBytes($env:INPUT)) } else { $u.GetString([Convert]::FromBase64String($env:INPUT)) }; $r; Set-Clipboard -Value $r"
+if errorlevel 1 exit /b 1
 
 echo.
 echo (Copied to clipboard)

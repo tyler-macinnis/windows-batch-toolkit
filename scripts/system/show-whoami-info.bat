@@ -9,7 +9,7 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: ============================================================
 
 :: Get the actual logged-in user (not the elevated admin)
-for /f "tokens=2 delims==" %%F in ('wmic computersystem get username /value 2^>nul ^| findstr "="') do set "LOGGED_IN_FULL=%%F"
+for /f "delims=" %%F in ('powershell -NoProfile -Command "(Get-CimInstance Win32_ComputerSystem).UserName"') do set "LOGGED_IN_FULL=%%F"
 
 :: Check if running elevated
 net session >nul 2>&1
