@@ -5,8 +5,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: Description   : Shows the disk size of every immediate subfolder in a target directory.
 :: Usage         : show-folder-sizes.bat [directory]
 ::                 If no directory is provided, uses current directory.
-:: Requirements  : Windows CMD
-:: Notes         : Uses robocopy to calculate folder sizes. Large trees may take a moment.
+:: Requirements  : Windows CMD, PowerShell
+:: Notes         : Sizes include all files recursively. Large trees may take a moment.
 :: ============================================================
 
 set "TARGET_DIR=%~1"
@@ -23,16 +23,8 @@ echo Folder Sizes in: %TARGET_DIR%
 echo ==================================================
 echo.
 
-for /D %%F in ("%TARGET_DIR%\*") do (
-    set "SIZE=0"
-    for /F "tokens=3" %%S in ('robocopy "%%F" NUL /L /S /NJH /BYTES /NC /NDL 2^>nul ^| findstr /R "^[[:space:]]*[0-9]"') do (
-        set "SIZE=%%S"
-    )
-    echo   %%~nxF
-)
+powershell -NoProfile -Command "Get-ChildItem -LiteralPath '%TARGET_DIR%' -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { $s = (Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum; if (-not $s) { $s = 0 }; '{0,15:N0} bytes   {1}' -f $s, $_.Name }"
 
-echo.
-echo Tip: For accurate sizes, run as Administrator.
 echo.
 pause
 exit /b 0

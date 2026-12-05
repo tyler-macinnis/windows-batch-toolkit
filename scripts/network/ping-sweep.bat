@@ -24,7 +24,7 @@ echo.
 
 set /a FOUND=0
 for /L %%i in (%START_RANGE%,1,%END_RANGE%) do (
-    ping -n 1 -w 300 %BASE_IP%.%%i >nul 2>&1
+    ping -n 1 -w 300 %BASE_IP%.%%i | findstr /I /C:"TTL=" >nul 2>&1
     if !errorlevel!==0 (
         echo   ALIVE  --  %BASE_IP%.%%i
         set /a FOUND+=1
