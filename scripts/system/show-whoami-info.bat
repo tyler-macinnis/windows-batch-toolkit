@@ -9,10 +9,6 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: ============================================================
 
 :: Get the actual logged-in user (not the elevated admin)
-for /f "tokens=2 delims=\" %%U in ('wmic computersystem get username /value 2^>nul ^| findstr "="') do set "LOGGED_IN_USER=%%U"
-for /f "tokens=1 delims==" %%D in ('wmic computersystem get username /value 2^>nul ^| findstr "="') do (
-    for /f "tokens=2 delims=\" %%X in ('wmic computersystem get username /value 2^>nul ^| findstr "="') do set "LOGGED_IN_FULL=%%X"
-)
 for /f "tokens=2 delims==" %%F in ('wmic computersystem get username /value 2^>nul ^| findstr "="') do set "LOGGED_IN_FULL=%%F"
 
 :: Check if running elevated

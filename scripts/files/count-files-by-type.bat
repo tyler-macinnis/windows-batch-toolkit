@@ -24,7 +24,7 @@ echo %TARGET_DIR%
 echo ==================================================
 echo.
 
-set "TMPFILE=%TEMP%\ext-count-tmp.txt"
+set "TMPFILE=%TEMP%\ext-count-%RANDOM%.txt"
 if exist "%TMPFILE%" del "%TMPFILE%"
 
 for /R "%TARGET_DIR%" %%F in (*) do (
@@ -32,7 +32,7 @@ for /R "%TARGET_DIR%" %%F in (*) do (
     if "!EXT!"=="" (
         set "EXT=(no extension)"
     )
-    echo !EXT! >> "%TMPFILE%"
+    echo !EXT!>> "%TMPFILE%"
 )
 
 if not exist "%TMPFILE%" (

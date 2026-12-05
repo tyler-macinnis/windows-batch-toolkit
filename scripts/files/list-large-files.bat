@@ -6,8 +6,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: Usage         : list-large-files.bat [directory] [min_size_mb]
 ::                 If no directory is provided, uses current directory.
 ::                 If no size is provided, defaults to 100 MB.
-:: Requirements  : Windows CMD
-:: Notes         : Output is saved beside the script.
+:: Requirements  : Windows CMD, PowerShell
+:: Notes         : Output is saved beside the script. Largest files listed first.
 :: ============================================================
 
 set "TARGET_DIR=%~1"
@@ -26,13 +26,11 @@ echo Large files report for %TARGET_DIR% > "%OUTPUT_FILE%"
 echo Minimum size: %MIN_MB% MB >> "%OUTPUT_FILE%"
 echo. >> "%OUTPUT_FILE%"
 
-for /r "%TARGET_DIR%" %%F in (*) do (
-    set /a FILE_MB=%%~zF / 1024 / 1024
-    if !FILE_MB! GEQ %MIN_MB% (
-        echo %%~fF ^| !FILE_MB! MB>> "%OUTPUT_FILE%"
-    )
-)
+powershell -NoProfile -Command "Get-ChildItem -LiteralPath '%TARGET_DIR%' -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Length -ge %MIN_MB% * 1MB } | Sort-Object Length -Descending | ForEach-Object { '{0} | {1:N0} MB' -f $_.FullName, ($_.Length / 1MB) }" >> "%OUTPUT_FILE%"
 
+type "%OUTPUT_FILE%"
+
+echo.
 echo Scan complete.
 pause
 exit /b 0

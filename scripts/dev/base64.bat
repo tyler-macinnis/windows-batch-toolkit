@@ -38,10 +38,10 @@ if "%INPUT%"=="" (
 echo.
 
 if /i "%MODE%"=="encode" (
-    for /f "delims=" %%R in ('powershell -NoProfile -Command "[Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes('%INPUT%'))"') do set "RESULT=%%R"
+    for /f "delims=" %%R in ('powershell -NoProfile -Command "[Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($env:INPUT))"') do set "RESULT=%%R"
     echo Encoded:
 ) else (
-    for /f "delims=" %%R in ('powershell -NoProfile -Command "[System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('%INPUT%'))"') do set "RESULT=%%R"
+    for /f "delims=" %%R in ('powershell -NoProfile -Command "[System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($env:INPUT))"') do set "RESULT=%%R"
     echo Decoded:
 )
 
