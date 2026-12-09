@@ -3,7 +3,7 @@
 setlocal EnableExtensions
 
 :: ============================================================
-:: Description   : Displays detailed Windows system information.
+:: Description   : Displays a static inventory: OS, hardware, memory, graphics, storage, network adapters.
 :: Usage         : Run directly. No elevated privileges required.
 :: Requirements  : Windows CMD, Windows PowerShell 5.1
 :: Notes         : Read-only inventory of OS, hardware, memory, storage and
