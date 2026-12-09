@@ -125,7 +125,7 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`daily-briefing.bat`](scripts/fun/daily-briefing.bat) | Daily briefing script with system info, weather, and fun facts. |
 | [`fake-hack.bat`](scripts/fun/fake-hack.bat) | Simulates a dramatic hacking sequence in the terminal. |
 | [`magic-8-ball.bat`](scripts/fun/magic-8-ball.bat) | Ask the Magic 8-Ball a yes/no question. |
-| [`matrix-rain.bat`](scripts/fun/matrix-rain.bat) | Displays a Matrix-style number rain effect in the terminal. |
+| [`matrix-rain.bat`](scripts/fun/matrix-rain.bat) | Displays a slow, full-window Matrix-style number rain. |
 | [`rick-roll.bat`](scripts/fun/rick-roll.bat) | Opens a very important and urgent message in your browser. |
 | [`text-to-speech.bat`](scripts/fun/text-to-speech.bat) | Speaks any text you type using Windows text-to-speech. |
 | [`wargames.bat`](scripts/fun/wargames.bat) | Simulates the WOPR terminal sequence from the movie WarGames (1983). |
