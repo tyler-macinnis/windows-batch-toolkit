@@ -23,7 +23,7 @@
 4. Implement the logic
 5. Test it on Windows to verify it works as described
 6. Run `tests\run-tests.bat` to check scripts with real logic still pass
-7. Update `README.md` if needed
+7. Add a row for the script to the matching table in `README.md`
 
 ## Style Notes
 
