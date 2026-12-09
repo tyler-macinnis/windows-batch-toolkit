@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 
 :: ============================================================
-:: Description   : Shows git status for every repo found under a root folder.
+:: Description   : Shows git status for every repo with uncommitted changes under a root folder.
 :: Usage         : show-git-status-all.bat [directory]
 ::                 If no directory is provided, uses current directory.
 :: Requirements  : Windows CMD, git
@@ -24,17 +24,21 @@ echo %ROOT_DIR%
 echo ==================================================
 echo.
 
-for /F "usebackq delims=" %%D in (`dir /AD /B /S "%ROOT_DIR%\.git" 2^>nul`) do (
-    for %%P in ("%%D\..") do (
-        echo --------------------------------------------------
-        echo Repo: %%~fP
-        echo --------------------------------------------------
+:: Wildcard on purpose: a plain "\.git" path lists the inside of .git when the root is itself a repo.
+for /F "usebackq delims=" %%D in (`dir /AD /B /S "%ROOT_DIR%\*.git" 2^>nul`) do (
+    if /I "%%~nxD"==".git" for %%P in ("%%D\..") do (
         pushd "%%~fP"
-        git status --short
+        git status --porcelain 2>nul | findstr "." >nul && (
+            echo --------------------------------------------------
+            echo Repo: %%~fP
+            echo --------------------------------------------------
+            git status --short
+            echo.
+        )
         popd
-        echo.
     )
 )
 
+echo Done. Clean repos are not listed.
 pause
 exit /b 0
