@@ -25,7 +25,9 @@ check-submodule-updates.bat
 
 `tests\run-tests.bat` has no per-test selector; each case is one
 `call :check "<args>" "<expected substring>"` line that runs the script and
-`findstr`s its output. To add a test, add a `:check` line; to run one case, run
+`findstr`s its output (`:check` is for `convert-number.bat`; `call :smoke
+"<script in scripts\system>" "<expected substring>"` covers other scripts). To
+add a test, add a `:check` or `:smoke` line; to run one case, run
 the script with those args by hand. The expected string must only appear in
 correct output, not in the echoed input.
 
