@@ -1,0 +1,7 @@
+# Store text files with LF in the repository; Git picks the working-tree ending.
+* text=auto
+
+# cmd.exe misreads labels, goto and call targets in LF-only batch files,
+# so batch files are always CRLF on disk, whatever core.autocrlf says.
+*.bat text eol=crlf
+*.cmd text eol=crlf
