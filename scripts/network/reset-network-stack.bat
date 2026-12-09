@@ -8,6 +8,13 @@ setlocal EnableExtensions
 :: Notes         : A reboot may be required after running.
 :: ============================================================
 
+net session >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Run as Administrator.
+    pause
+    exit /b 1
+)
+
 echo ==================================================
 echo Resetting Network Stack
 echo ==================================================
