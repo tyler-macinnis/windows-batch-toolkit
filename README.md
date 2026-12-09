@@ -63,7 +63,7 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`show-event-log-errors.bat`](scripts/system/show-event-log-errors.bat) | Shows recent Error and Warning events from the System and Application logs. |
 | [`show-installed-software.bat`](scripts/system/show-installed-software.bat) | Lists all installed software on the system. |
 | [`show-running-services.bat`](scripts/system/show-running-services.bat) | Lists all currently running Windows services. |
-| [`show-system-info.bat`](scripts/system/show-system-info.bat) | Displays detailed Windows system information. |
+| [`show-system-info.bat`](scripts/system/show-system-info.bat) | Displays a static inventory: OS, hardware, memory, graphics, storage, network adapters. |
 | [`show-system-status.bat`](scripts/system/show-system-status.bat) | Shows a live health snapshot: CPU, memory, disks, battery, network, top processes. |
 | [`show-whoami-info.bat`](scripts/system/show-whoami-info.bat) | Displays detailed identity information for the current user. |
 | [`update-winget-packages.bat`](scripts/system/update-winget-packages.bat) | Updates installed WinGet packages. |
