@@ -8,6 +8,13 @@ setlocal EnableExtensions
 :: Notes         : Hosts file location: %SystemRoot%\System32\drivers\etc\hosts
 :: ============================================================
 
+net session >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Run as Administrator.
+    pause
+    exit /b 1
+)
+
 set "HOSTS_FILE=%SystemRoot%\System32\drivers\etc\hosts"
 
 echo.
