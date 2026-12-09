@@ -115,7 +115,7 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`pull-all-repos.bat`](scripts/git/pull-all-repos.bat) | Pulls updates for all Git repos under a directory, including submodules. |
 | [`show-git-branches.bat`](scripts/git/show-git-branches.bat) | Lists all local and remote branches with tracking info. |
 | [`show-git-log.bat`](scripts/git/show-git-log.bat) | Shows a formatted recent commit log for the current repository. |
-| [`show-git-status-all.bat`](scripts/git/show-git-status-all.bat) | Shows git status for every repo found under a root folder. |
+| [`show-git-status-all.bat`](scripts/git/show-git-status-all.bat) | Shows git status for every repo with uncommitted changes under a root folder. |
 | [`undo-last-commit.bat`](scripts/git/undo-last-commit.bat) | Soft-resets HEAD by one commit, keeping changes staged. |
 
 ### fun

@@ -30,8 +30,9 @@ set "REPOS_FOUND=0"
 set "REPOS_DONE=0"
 set "REPOS_FAILED=0"
 
-for /F "usebackq delims=" %%D in (`dir /AD /B /S "%ROOT_DIR%\.git" 2^>nul`) do (
-    for %%P in ("%%D\..") do (
+:: Wildcard on purpose: a plain "\.git" path lists the inside of .git when the root is itself a repo.
+for /F "usebackq delims=" %%D in (`dir /AD /B /S "%ROOT_DIR%\*.git" 2^>nul`) do (
+    if /I "%%~nxD"==".git" for %%P in ("%%D\..") do (
         call :process_repo "%%~fP"
     )
 )

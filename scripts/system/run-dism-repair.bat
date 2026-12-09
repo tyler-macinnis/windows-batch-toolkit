@@ -8,6 +8,13 @@ setlocal EnableExtensions
 :: Notes         : Run ScanHealth first, then RestoreHealth only if needed.
 :: ============================================================
 
+net session >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Run as Administrator.
+    pause
+    exit /b 1
+)
+
 echo ==================================================
 echo DISM - Windows Image Repair
 echo ==================================================
