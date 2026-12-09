@@ -6,8 +6,8 @@ setlocal EnableExtensions
 :: Description   : Daily briefing script with system info, weather, and fun facts.
 :: Usage         : Run directly to see your daily summary.
 :: Requirements  : Windows CMD, Windows PowerShell 5.1, Internet connection
-:: Notes         : Uses free APIs for weather and fun facts. The PowerShell
-::                 code is embedded below and run from this .bat file.
+:: Notes         : Uses wttr.in (locates you by IP address) and uselessfacts.jsph.pl.
+::                 The PowerShell code is embedded below and run from this .bat file.
 :: ============================================================
 
 set "SELF=%~f0"
@@ -21,6 +21,8 @@ exit /b 0
 # Daily Briefing - embedded PowerShell (Windows PowerShell 5.1 compatible)
 
 $ErrorActionPreference = 'SilentlyContinue'
+# Older Windows PowerShell 5.1 installs default to TLS 1.0, which both APIs refuse.
+[Net.ServicePointManager]::SecurityProtocol = 'Tls12'
 
 # Greeting based on time
 $hour = (Get-Date).Hour
@@ -66,7 +68,7 @@ $usedDisk = $totalDisk - $freeDisk
 Write-Host "    Disk (C:): $usedDisk GB used / $totalDisk GB total ($freeDisk GB free)"
 
 # Battery
-$battery = Get-CimInstance Win32_Battery
+$battery = Get-CimInstance Win32_Battery | Select-Object -First 1
 if ($battery) {
     $charge = $battery.EstimatedChargeRemaining
     $status = if ($battery.BatteryStatus -eq 2) { ' (Charging)' } else { '' }
@@ -87,19 +89,15 @@ Write-Host '  [ LOCATION & WEATHER ]' -ForegroundColor Yellow
 Write-Host '  ------------------------------------------------------------' -ForegroundColor DarkGray
 Write-Host ''
 
+# wttr.in locates you by IP, so one HTTPS call returns both location and weather.
+$location = 'Unable to determine'
+$weather = 'Unable to fetch weather'
 try {
-    $loc = Invoke-RestMethod -Uri 'http://ip-api.com/json' -TimeoutSec 5
-    $location = "$($loc.city), $($loc.regionName), $($loc.country)"
-} catch {
-    $location = 'Unable to determine'
-}
+    $parts = (Invoke-RestMethod -Uri 'https://wttr.in/?format=%l|%C+%t+(feels+%f)' -TimeoutSec 5).Trim() -split '\|'
+    # Anything else is an error page, not a reading.
+    if ($parts.Count -eq 2) { $location, $weather = $parts }
+} catch { }
 Write-Host "    Location: $location"
-
-try {
-    $weather = (Invoke-RestMethod -Uri 'https://wttr.in/?format=%C+%t' -TimeoutSec 5).Trim()
-} catch {
-    $weather = 'Unable to fetch weather'
-}
 Write-Host "    Weather: $weather"
 
 Write-Host ''
@@ -110,9 +108,9 @@ Write-Host '  ------------------------------------------------------------' -For
 Write-Host ''
 
 try {
-    $factResponse = Invoke-RestMethod -Uri 'https://uselessfacts.jsph.pl/random.json?language=en' -TimeoutSec 5
-    $fact = $factResponse.text
-} catch {
+    $fact = (Invoke-RestMethod -Uri 'https://uselessfacts.jsph.pl/api/v2/facts/today?language=en' -TimeoutSec 5).text
+} catch { }
+if (-not $fact) {
     $fact = 'Did you know? Honey never spoils. Archaeologists found 3000-year-old honey in Egyptian tombs that was still edible!'
 }
 

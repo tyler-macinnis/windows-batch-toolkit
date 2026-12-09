@@ -24,6 +24,11 @@ call :check "bin 1111" "15"
 call :check "oct 20"   "16"
 call :check "oct 0"    "Decimal:      0"
 
+:: System reports: grep for text from the last section, which only prints
+:: if the embedded PowerShell parsed and ran to the end.
+call :smoke "show-system-status.bat" "processes running"
+call :smoke "show-system-info.bat"   "NETWORK ADAPTERS"
+
 echo.
 echo ==================================================
 if %FAIL%==0 (
@@ -42,5 +47,15 @@ if errorlevel 1 (
     set /A FAIL+=1
 ) else (
     echo   PASS: convert-number.bat %~1
+)
+goto :eof
+
+:smoke
+call "%~dp0..\scripts\system\%~1" < nul | findstr /C:"%~2" >nul
+if errorlevel 1 (
+    echo   FAIL: %~1  ^(expected "%~2"^)
+    set /A FAIL+=1
+) else (
+    echo   PASS: %~1
 )
 goto :eof

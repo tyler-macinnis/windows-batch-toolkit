@@ -25,7 +25,7 @@ echo Large files report for %TARGET_DIR% > "%OUTPUT_FILE%"
 echo Minimum size: %MIN_MB% MB >> "%OUTPUT_FILE%"
 echo. >> "%OUTPUT_FILE%"
 
-powershell -NoProfile -Command "Get-ChildItem -LiteralPath $env:TARGET_DIR -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Length -ge %MIN_MB% * 1MB } | Sort-Object Length -Descending | ForEach-Object { '{0} | {1:N0} MB' -f $_.FullName, ($_.Length / 1MB) }" >> "%OUTPUT_FILE%"
+powershell -NoProfile -Command "Get-ChildItem -LiteralPath $env:TARGET_DIR -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Length -ge [double]$env:MIN_MB * 1MB } | Sort-Object Length -Descending | ForEach-Object { '{0} | {1:N0} MB' -f $_.FullName, ($_.Length / 1MB) }" >> "%OUTPUT_FILE%"
 
 type "%OUTPUT_FILE%"
 

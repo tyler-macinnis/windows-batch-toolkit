@@ -22,7 +22,7 @@ echo.
 if "%FILTER%"=="" (
     set | sort
 ) else (
-    set | findstr /i "%FILTER%" | sort
+    set | findstr /i /c:"%FILTER%" | sort
 )
 
 echo.
