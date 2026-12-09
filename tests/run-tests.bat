@@ -2,10 +2,10 @@
 setlocal EnableExtensions
 
 :: ============================================================
-:: Description   : Smoke test for scripts with real logic (number base conversion).
+:: Description   : Smoke tests for scripts with real logic (number conversion, system reports).
 :: Usage         : Run directly from anywhere. Exits 0 if all pass, 1 otherwise.
 :: Requirements  : Windows CMD, Windows PowerShell 5.1
-:: Notes         : Add a "call :check" line per expected result.
+:: Notes         : Add a "call :check" (convert-number) or "call :smoke" line per expected result.
 :: ============================================================
 
 set "CONVERT=%~dp0..\scripts\dev\convert-number.bat"
