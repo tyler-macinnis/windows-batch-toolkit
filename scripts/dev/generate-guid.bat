@@ -5,7 +5,7 @@ setlocal EnableExtensions
 :: Description   : Generates a new GUID/UUID and copies it to clipboard.
 :: Usage         : Run directly. Optionally pass format: guid, registry, raw
 :: Requirements  : Windows CMD, PowerShell
-:: Notes         : Default format includes braces and hyphens.
+:: Notes         : Default is hyphenated. "registry" adds braces, "raw" drops hyphens.
 :: ============================================================
 
 set "FORMAT=%~1"

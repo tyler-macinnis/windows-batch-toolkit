@@ -8,6 +8,13 @@ setlocal EnableExtensions
 :: Notes         : Results are logged to %SystemRoot%\Logs\CBS\CBS.log.
 :: ============================================================
 
+net session >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Run as Administrator.
+    pause
+    exit /b 1
+)
+
 echo ==================================================
 echo System File Checker
 echo ==================================================
