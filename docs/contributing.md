@@ -24,6 +24,8 @@
 5. Test it on Windows to verify it works as described
 6. Run `tests\run-tests.bat` to check scripts with real logic still pass
 7. Add a row for the script to the matching table in `README.md`
+8. Run `count-scripts.bat update` to refresh the README script total
+   (`tests\run-tests.bat` fails while it is out of date)
 
 ## Style Notes
 

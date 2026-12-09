@@ -27,6 +27,9 @@ its requirements, and any important notes.
 
 ## Scripts
 
+**80 scripts** in 6 categories (`count-scripts.bat` checks this number;
+`count-scripts.bat update` refreshes it).
+
 Scripts live under `scripts/<category>/`. Each one starts with a header
 (Description, Usage, Requirements, Notes) — open the file for full details.
 A starter template is at `scripts/templates/script-template.bat`.
@@ -60,11 +63,14 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`run-dism-repair.bat`](scripts/system/run-dism-repair.bat) | Checks and repairs the Windows component store using DISM. |
 | [`run-sfc-scan.bat`](scripts/system/run-sfc-scan.bat) | Runs the System File Checker to scan and repair protected system files. |
 | [`set-power-plan.bat`](scripts/system/set-power-plan.bat) | Switches the active Windows power plan interactively. |
+| [`show-crash-history.bat`](scripts/system/show-crash-history.bat) | Shows recent blue screens, unexpected shutdowns and app crashes. |
 | [`show-event-log-errors.bat`](scripts/system/show-event-log-errors.bat) | Shows recent Error and Warning events from the System and Application logs. |
 | [`show-installed-software.bat`](scripts/system/show-installed-software.bat) | Lists all installed software on the system. |
+| [`show-pending-reboot.bat`](scripts/system/show-pending-reboot.bat) | Checks whether Windows is waiting for a restart, and why. |
 | [`show-running-services.bat`](scripts/system/show-running-services.bat) | Lists all currently running Windows services. |
 | [`show-system-info.bat`](scripts/system/show-system-info.bat) | Displays a static inventory: OS, hardware, memory, graphics, storage, network adapters. |
 | [`show-system-status.bat`](scripts/system/show-system-status.bat) | Shows a live health snapshot: CPU, memory, disks, battery, network, top processes. |
+| [`show-update-history.bat`](scripts/system/show-update-history.bat) | Shows recent Windows Update installs and whether each succeeded. |
 | [`show-whoami-info.bat`](scripts/system/show-whoami-info.bat) | Displays detailed identity information for the current user. |
 | [`update-winget-packages.bat`](scripts/system/update-winget-packages.bat) | Updates installed WinGet packages. |
 
@@ -102,18 +108,24 @@ A starter template is at `scripts/templates/script-template.bat`.
 | Script | What it does |
 | --- | --- |
 | [`base64.bat`](scripts/dev/base64.bat) | Encodes or decodes Base64 text. |
+| [`convert-epoch.bat`](scripts/dev/convert-epoch.bat) | Converts Unix timestamps to dates and dates to Unix timestamps. |
 | [`convert-number.bat`](scripts/dev/convert-number.bat) | Converts numbers between binary, decimal, octal, hex with endianness options. |
 | [`export-path.bat`](scripts/dev/export-path.bat) | Exports the current PATH variable to a text file, one entry per line. |
 | [`generate-guid.bat`](scripts/dev/generate-guid.bat) | Generates a new GUID/UUID and copies it to clipboard. |
+| [`generate-password.bat`](scripts/dev/generate-password.bat) | Generates a strong random password and copies it to clipboard. |
 | [`hash-file.bat`](scripts/dev/hash-file.bat) | Calculates hash of a file (MD5, SHA1, SHA256). |
+| [`kill-port.bat`](scripts/dev/kill-port.bat) | Shows what is listening on a port and offers to kill it. |
 | [`show-env-vars.bat`](scripts/dev/show-env-vars.bat) | Displays all environment variables sorted alphabetically. |
 
 ### git
 
 | Script | What it does |
 | --- | --- |
+| [`clean-merged-branches.bat`](scripts/git/clean-merged-branches.bat) | Deletes local branches that are already merged into the base branch. |
+| [`find-large-git-files.bat`](scripts/git/find-large-git-files.bat) | Lists the largest files stored anywhere in the repository's history. |
 | [`gc-all-repos.bat`](scripts/git/gc-all-repos.bat) | Runs git gc --aggressive on all Git repos under a directory. |
 | [`pull-all-repos.bat`](scripts/git/pull-all-repos.bat) | Pulls updates for all Git repos under a directory, including submodules. |
+| [`show-git-authors.bat`](scripts/git/show-git-authors.bat) | Shows commit counts per author for the current repository. |
 | [`show-git-branches.bat`](scripts/git/show-git-branches.bat) | Lists all local and remote branches with tracking info. |
 | [`show-git-log.bat`](scripts/git/show-git-log.bat) | Shows a formatted recent commit log for the current repository. |
 | [`show-git-status-all.bat`](scripts/git/show-git-status-all.bat) | Shows git status for every repo with uncommitted changes under a root folder. |
@@ -123,6 +135,7 @@ A starter template is at `scripts/templates/script-template.bat`.
 
 | Script | What it does |
 | --- | --- |
+| [`ascii-clock.bat`](scripts/fun/ascii-clock.bat) | Shows a big ticking digital clock drawn in ASCII. |
 | [`daily-briefing.bat`](scripts/fun/daily-briefing.bat) | Daily briefing script with system info, weather, and fun facts. |
 | [`fake-hack.bat`](scripts/fun/fake-hack.bat) | Simulates a dramatic hacking sequence in the terminal. |
 | [`magic-8-ball.bat`](scripts/fun/magic-8-ball.bat) | Ask the Magic 8-Ball a yes/no question. |

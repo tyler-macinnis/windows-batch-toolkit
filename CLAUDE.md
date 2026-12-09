@@ -21,13 +21,17 @@ scripts\dev\convert-number.bat hex FF
 
 :: Check git submodules for remote updates (does not move pinned commits)
 check-submodule-updates.bat
+
+:: Count scripts per category; "update" rewrites the README total
+count-scripts.bat update
 ```
 
 `tests\run-tests.bat` has no per-test selector; each case is one
 `call :check "<args>" "<expected substring>"` line that runs the script and
 `findstr`s its output (`:check` is for `convert-number.bat`; `call :smoke
-"<script in scripts\system>" "<expected substring>"` covers other scripts). To
-add a test, add a `:check` or `:smoke` line; to run one case, run
+"<script in scripts\system>" "<expected substring>"` covers system reports;
+`call :run "<path under scripts>" "<args>" "<expected substring>"` covers any
+other script). To add a test, add a `:check`, `:smoke` or `:run` line; to run one case, run
 the script with those args by hand. The expected string must only appear in
 correct output, not in the echoed input.
 
@@ -61,7 +65,22 @@ correct output, not in the echoed input.
 ## When adding, removing, or renaming a script
 
 Update the matching table under `## Scripts` in `README.md` (one row per
-script, linking to the file, using its header Description).
+script, linking to the file, using its header Description), then run
+`count-scripts.bat update` to refresh the README total (the tests fail if it
+is stale).
+
+## Before every commit
+
+Run `count-scripts.bat` and check it prints "README total is up to date". If
+it says the total is out of date, run `count-scripts.bat update` and include
+the `README.md` change in the commit. Do this even when the change doesn't
+seem to add or remove a script.
+
+## Line endings
+
+`.gitattributes` keeps `.bat`/`.cmd` files CRLF on disk: cmd.exe misreads
+labels and `goto`/`call` targets in LF-only batch files. If an editor or tool
+writes a batch file with LF endings, convert it back to CRLF before running it.
 
 ## Submodules
 
