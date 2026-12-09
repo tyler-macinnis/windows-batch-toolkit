@@ -1,40 +1,56 @@
-# Windows Batch Scripts
+# Windows Batch Toolkit
 
-A simple, curated collection of useful Windows batch (`.bat`) scripts, organized
-into a few categories. There is no installer, launcher, menu, or build step —
-just open a folder and run the script you need.
+**Small, single-file Windows scripts. No installs. Just double-click.**
 
-## How to Use
-
-Run any script directly from File Explorer (double-click) or from a command
-prompt:
+![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
+![Language: Batch](https://img.shields.io/badge/language-Batch-4D4D4D?logo=windowsterminal&logoColor=white)
+![PowerShell 5.1](https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 ```bat
-:: Run a script
-scripts\system\show-system-info.bat
-
-:: Many scripts accept optional arguments
-scripts\files\list-large-files.bat C:\Downloads 50
-scripts\files\find-old-files.bat "C:\Projects" 30
+@echo off
+title windows-batch-toolkit
+echo Hello again, old friend.
+pause
 ```
 
-Some scripts need an elevated prompt. If a script reports that it requires
-administrator rights, right-click it and choose **Run as administrator**, or
-launch it from an elevated command prompt.
+## Why batch files?
 
-Each script begins with a short header describing what it does, how to run it,
-its requirements, and any important notes.
+The first program I ever wrote was a `.bat` file, and something about them
+still holds a special place in my heart.
+
+There's no compiler, no runtime and nothing to install: a plain text file, a
+double-click, and Windows does exactly what you wrote. This repo is where I
+keep the batch scripts worth keeping, small tools that still earn their place
+on a modern Windows machine.
+
+## Quick start
+
+```bat
+git clone --recurse-submodules https://github.com/tyler-macinnis/windows-batch-toolkit.git
+cd windows-batch-toolkit
+
+:: Run any script directly, or double-click it in File Explorer
+scripts\system\show-system-status.bat
+
+:: Many scripts take optional arguments
+scripts\dev\convert-epoch.bat 1700000000
+scripts\files\list-large-files.bat C:\Downloads 50
+```
+
+Scripts that need administrator rights say so in their header. Right-click
+them and choose **Run as administrator**, or run them from an elevated prompt.
 
 ## Scripts
 
-**80 scripts** in 6 categories (`count-scripts.bat` checks this number;
-`count-scripts.bat update` refreshes it).
+**80 scripts** in 6 categories.
 
-Scripts live under `scripts/<category>/`. Each one starts with a header
-(Description, Usage, Requirements, Notes) — open the file for full details.
-A starter template is at `scripts/templates/script-template.bat`.
+Every script opens with a short header (Description, Usage, Requirements,
+Notes), so the file itself is the documentation.
 
-### system
+### 🖥️ system
+
+Peek at, tune and repair Windows.
 
 | Script | What it does |
 | --- | --- |
@@ -74,7 +90,9 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`show-whoami-info.bat`](scripts/system/show-whoami-info.bat) | Displays detailed identity information for the current user. |
 | [`update-winget-packages.bat`](scripts/system/update-winget-packages.bat) | Updates installed WinGet packages. |
 
-### network
+### 🌐 network
+
+Diagnose connections, ports, DNS and Wi-Fi.
 
 | Script | What it does |
 | --- | --- |
@@ -92,7 +110,9 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`test-internet-connection.bat`](scripts/network/test-internet-connection.bat) | Tests connectivity to common internet endpoints. |
 | [`trace-route.bat`](scripts/network/trace-route.bat) | Runs a traceroute to a target host and saves the output to a file. |
 
-### files
+### 📁 files
+
+Find, measure, back up and tidy files.
 
 | Script | What it does |
 | --- | --- |
@@ -103,7 +123,9 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`list-large-files.bat`](scripts/files/list-large-files.bat) | Lists files larger than a specified size in MB under a target folder. |
 | [`show-folder-sizes.bat`](scripts/files/show-folder-sizes.bat) | Shows the disk size of every immediate subfolder in a target directory. |
 
-### dev
+### 🛠️ dev
+
+Little helpers for everyday coding.
 
 | Script | What it does |
 | --- | --- |
@@ -117,7 +139,9 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`kill-port.bat`](scripts/dev/kill-port.bat) | Shows what is listening on a port and offers to kill it. |
 | [`show-env-vars.bat`](scripts/dev/show-env-vars.bat) | Displays all environment variables sorted alphabetically. |
 
-### git
+### 🌿 git
+
+Work in one repo or a whole folder of them.
 
 | Script | What it does |
 | --- | --- |
@@ -131,7 +155,9 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`show-git-status-all.bat`](scripts/git/show-git-status-all.bat) | Shows git status for every repo with uncommitted changes under a root folder. |
 | [`undo-last-commit.bat`](scripts/git/undo-last-commit.bat) | Soft-resets HEAD by one commit, keeping changes staged. |
 
-### fun
+### 🎉 fun
+
+Because a terminal should be fun sometimes.
 
 | Script | What it does |
 | --- | --- |
@@ -144,46 +170,38 @@ A starter template is at `scripts/templates/script-template.bat`.
 | [`text-to-speech.bat`](scripts/fun/text-to-speech.bat) | Speaks any text you type using Windows text-to-speech. |
 | [`wargames.bat`](scripts/fun/wargames.bat) | Simulates the WOPR terminal sequence from the movie WarGames (1983). |
 
+## How the scripts are built
+
+- **Standalone.** Each script works on its own: no shared library, nothing to
+  set up first.
+- **Everything is a `.bat`.** When a script needs PowerShell, the PowerShell is
+  embedded in the `.bat` file itself and targets Windows PowerShell 5.1, which
+  ships with Windows.
+- **Self-documenting.** The header at the top of each file says what it does
+  and how to run it.
+
+## Contributing
+
+1. Copy [`scripts/templates/script-template.bat`](scripts/templates/script-template.bat)
+   and fill in the header.
+2. Add a row to the matching table above.
+3. Run `count-scripts.bat update` to refresh the script total.
+4. Run `tests\run-tests.bat`.
+
+More detail: [contributing](docs/contributing.md) ·
+[naming conventions](docs/naming-conventions.md) ·
+[script template](docs/script-template.md)
+
 ## Submodules
 
-Use `submodules/` at the repository root for external script collections you
-want to include as Git submodules.
-
-Example:
-
-```bat
-git submodule add https://github.com/<owner>/<repo>.git submodules/<repo-name>
-git submodule update --init --recursive
-```
-
-To check whether configured submodules in `.gitmodules` have remote updates
-available, run:
+Outside script collections live under `submodules/` as Git submodules.
+To check them for upstream updates without moving the pinned commits:
 
 ```bat
 check-submodule-updates.bat
 ```
 
-You can also filter to a specific folder path (relative to repo root):
-
-```bat
-check-submodule-updates.bat third-party
-```
-
-Everything in this toolkit is a `.bat` file. When a script needs PowerShell,
-the PowerShell code is embedded in (or invoked inline from) the `.bat` file
-itself — there are no standalone `.ps1` files — and it targets Windows
-PowerShell 5.1 for maximum compatibility.
-
-## Docs
-
-- [Contributing](docs/contributing.md)
-- [Naming conventions](docs/naming-conventions.md)
-- [Script template](docs/script-template.md)
-
-## Reference Repositories
-
-- [windows11-scripts](https://github.com/shoober420/windows11-scripts/tree/main)
-
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). See also
+[windows11-scripts](https://github.com/shoober420/windows11-scripts/tree/main).
