@@ -32,6 +32,10 @@ call :smoke "show-system-info.bat"   "NETWORK ADAPTERS"
 call :smoke "show-pending-reboot.bat" "Result:"
 call :smoke "show-crash-history.bat"  "Application crashes"
 call :smoke "show-update-history.bat" "Defender definition updates hidden"
+call :smoke "show-defender-status.bat" "Overall:"
+call :smoke "show-boot-history.bat"    "boot(s) shown"
+call :smoke "show-usb-devices.bat"     "USB drive(s) connected"
+call :smoke "show-display-info.bat"    "monitor(s) connected"
 
 :: Other scripts: call :run "<path under scripts>" "<args>" "<expected substring>"
 call :run "dev\convert-epoch.bat" "0"                    "1970-01-01 00:00:00 UTC"
@@ -40,14 +44,25 @@ call :run "dev\convert-epoch.bat" "2023-11-14T22:13:20Z" "Unix seconds:  1700000
 call :run "dev\convert-epoch.bat" "banana"               "ERROR"
 call :run "dev\generate-password.bat" "5"                "between 8 and 128"
 call :run "dev\kill-port.bat" "70000"                    "from 1 to 65535"
+call :run "dev\time-command.bat" "cmd /c exit 0"         "Elapsed:"
+call :run "system\schedule-shutdown.bat" "abc"           "whole number from 1"
+call :run "system\toggle-dark-mode.bat" "purple"         "Unknown mode"
+call :run "network\check-ssl-cert.bat" "example.com:99999" "from 1 to 65535"
+call :run "fun\roll-dice.bat" "3d1+2"                    "Total: 5"
+call :run "fun\roll-dice.bat" "banana"                   "ERROR"
+call :run "fun\guess-the-number.bat" ""                  "The number was"
+call :run "fun\countdown-timer.bat" "1s"                 "Time's up"
 
 :: Git scripts read the repo they run in, so run them from this one.
 pushd "%~dp0.."
 call :run "git\show-git-authors.bat"    "" "Total commits:"
 call :run "git\find-large-git-files.bat" "3" "file versions in history"
+call :run "git\show-git-churn.bat"       "3" "commits scanned"
 popd
 
 call :test_clean_merged
+call :test_format_json
+call :test_file_finders
 
 :: The README total must match the scripts on disk (fix: count-scripts.bat update).
 call :run "..\count-scripts.bat" "" "README total is up to date"
@@ -119,4 +134,60 @@ if "%BRANCHES%"==" develop main merged-a unmerged" (
     echo   FAIL: git\clean-merged-branches.bat  ^(branches left:%BRANCHES%^)
     set /A FAIL+=1
 )
+goto :eof
+
+:: format-json must re-indent exactly, keep empty {} [] on one line,
+:: and leave punctuation inside strings alone.
+:test_format_json
+set "DIR=%TEMP%\wbt-json-%RANDOM%%RANDOM%"
+mkdir "%DIR%" || goto :eof
+> "%DIR%\in.json" echo {"a":[1,2],"b":{},"c":"x, {y}: z","d":[ ]}
+> "%DIR%\want.json" (
+    echo {
+    echo   "a": [
+    echo     1,
+    echo     2
+    echo   ],
+    echo   "b": {},
+    echo   "c": "x, {y}: z",
+    echo   "d": []
+    echo }
+)
+call "%~dp0..\scripts\dev\format-json.bat" "%DIR%\in.json" > "%DIR%\got.json" < nul
+fc /b "%DIR%\want.json" "%DIR%\got.json" >nul
+if errorlevel 1 (
+    echo   FAIL: dev\format-json.bat  ^(output differs from expected^)
+    set /A FAIL+=1
+) else (
+    echo   PASS: dev\format-json.bat
+)
+rmdir /s /q "%DIR%"
+goto :eof
+
+:: find-duplicate-files and find-empty-folders, on a throwaway tree:
+:: dups\one.txt = dups\sub\two.txt; empty\a\b is empty; empty\c holds a file.
+:: Deleting must remove a and a\b and keep c and its file.
+:test_file_finders
+set "DIR=%TEMP%\wbt-files-%RANDOM%%RANDOM%"
+mkdir "%DIR%\dups\sub" "%DIR%\empty\a\b" "%DIR%\empty\c" || goto :eof
+> "%DIR%\dups\one.txt" echo same
+> "%DIR%\dups\sub\two.txt" echo same
+> "%DIR%\dups\three.txt" echo different
+> "%DIR%\empty\c\keep.txt" echo keep
+call "%~dp0..\scripts\files\find-duplicate-files.bat" "%DIR%\dups" < nul | findstr /C:"1 set of duplicates" >nul
+if errorlevel 1 (
+    echo   FAIL: files\find-duplicate-files.bat  ^(expected "1 set of duplicates"^)
+    set /A FAIL+=1
+) else (
+    echo   PASS: files\find-duplicate-files.bat
+)
+echo y| call "%~dp0..\scripts\files\find-empty-folders.bat" "%DIR%\empty" delete >nul
+if not exist "%DIR%\empty\a\" if exist "%DIR%\empty\c\keep.txt" (
+    echo   PASS: files\find-empty-folders.bat delete
+    goto :file_finders_done
+)
+echo   FAIL: files\find-empty-folders.bat delete  ^(wrong folders left^)
+set /A FAIL+=1
+:file_finders_done
+rmdir /s /q "%DIR%"
 goto :eof
