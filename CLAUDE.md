@@ -26,12 +26,15 @@ check-submodule-updates.bat
 count-scripts.bat update
 ```
 
-`tests\run-tests.bat` has no per-test selector; each case is one
+`tests\run-tests.bat` has no per-test selector. Most cases are one
 `call :check "<args>" "<expected substring>"` line that runs the script and
 `findstr`s its output (`:check` is for `convert-number.bat`; `call :smoke
 "<script in scripts\system>" "<expected substring>"` covers system reports;
 `call :run "<path under scripts>" "<args>" "<expected substring>"` covers any
-other script). To add a test, add a `:check`, `:smoke` or `:run` line; to run one case, run
+other script). Cases that need a throwaway repo or files are `:test_*`
+subroutines that build them under `%TEMP%` and clean up (see
+`:test_clean_merged`). To add a test, add a `:check`, `:smoke` or `:run` line,
+or a `:test_*` subroutine if it needs that setup. To run a one-line case, run
 the script with those args by hand. The expected string must only appear in
 correct output, not in the echoed input.
 
@@ -43,8 +46,9 @@ correct output, not in the echoed input.
   the file's own PowerShell half (see `scripts/dev/convert-number.bat`).
   Target Windows PowerShell 5.1.
 - **Pass user input to PowerShell via environment variables** (`$env:INPUT`),
-  never by interpolating it into the `-Command` string — that was an injection
-  bug fixed in `base64.bat`.
+  never by interpolating it into the `-Command` string, where a quote in the
+  input can end the string and run the rest as code (see
+  `scripts/dev/base64.bat`).
 - **Header block is required** on every script (Description, Usage,
   Requirements, Notes) — copy `scripts/templates/script-template.bat`. The
   README's per-script tables are built from the `Description` lines, so keep
@@ -52,8 +56,9 @@ correct output, not in the echoed input.
 - **Admin scripts** detect elevation with `net session >nul 2>&1` and say
   "Run as Administrator" in the header; `run-as-admin.bat` shows the honest UAC
   self-elevation pattern (no UAC bypasses).
-- `exit /b 0` on success, `exit /b 1` on failure; `pause` only in interactive
-  scripts.
+- `exit /b 0` on success, `exit /b 1` on failure. End a script that prompts or
+  prints a report with `pause`, so a double-clicked window stays open. Leave it
+  out of scripts meant for a pipeline or that only open a window.
 - Avoid `wmic` (deprecated/removed on current Windows) — use PowerShell CIM
   instead.
 - Watch `set /a` 32-bit overflow for file sizes (≥2 GB); do size math in

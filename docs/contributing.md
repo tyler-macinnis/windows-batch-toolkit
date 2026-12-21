@@ -33,4 +33,5 @@
 - Use `exit /b 0` for success
 - Use `exit /b 1` for failures
 - Echo helpful status messages
-- Pause only for interactive scripts
+- End scripts that prompt or print a report with `pause`, so a double-clicked window stays open
+- Leave `pause` out of scripts meant for a pipeline or that only open a window
