@@ -34,7 +34,9 @@ if (-not (Test-Path -LiteralPath $root -PathType Container)) {
     Write-Host "ERROR: Target folder does not exist: $root" -ForegroundColor Red
     exit 1
 }
-$root = (Resolve-Path -LiteralPath $root).ProviderPath.TrimEnd('\')
+$root = (Resolve-Path -LiteralPath $root).ProviderPath
+# Keep the "\" on a drive root: "C:" alone means the current folder on C:.
+if ($root.Length -gt 3) { $root = $root.TrimEnd('\') }
 
 $items = @(Get-ChildItem -LiteralPath $root -Recurse -Force -ErrorAction SilentlyContinue -ErrorVariable scanErrors)
 
@@ -58,7 +60,7 @@ $empty = @($items | Where-Object {
     $_.PSIsContainer -and -not $keep.Contains($p) -and -not ($links | Where-Object { $p.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) })
 })
 # Show only the top empty folder of each empty tree.
-$tops = @($empty | Where-Object { $keep.Contains($_.Parent.FullName) -or $_.Parent.FullName.TrimEnd('\') -eq $root } | Sort-Object FullName)
+$tops = @($empty | Where-Object { $keep.Contains($_.Parent.FullName) -or $_.Parent.FullName -eq $root } | Sort-Object FullName)
 
 if ($tops.Count -eq 0) {
     Write-Host 'No empty folders found.' -ForegroundColor Green

@@ -13,13 +13,13 @@ set "TARGET_DIR=%~1"
 if "%TARGET_DIR%"=="" set "TARGET_DIR=%CD%"
 
 if not exist "%TARGET_DIR%" (
-    echo ERROR: Target folder does not exist: %TARGET_DIR%
+    echo ERROR: Target folder does not exist: "%TARGET_DIR%"
     pause
     exit /b 1
 )
 
 echo ==================================================
-echo Folder Sizes in: %TARGET_DIR%
+echo Folder Sizes in: "%TARGET_DIR%"
 echo ==================================================
 echo.
 

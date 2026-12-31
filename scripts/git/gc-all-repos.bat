@@ -15,14 +15,14 @@ set "ROOT_DIR=%~1"
 if "%ROOT_DIR%"=="" set "ROOT_DIR=%CD%"
 
 if not exist "%ROOT_DIR%" (
-    echo ERROR: Directory does not exist: %ROOT_DIR%
+    echo ERROR: Directory does not exist: "%ROOT_DIR%"
     pause
     exit /b 1
 )
 
 echo ==================================================
 echo Running git gc on all repos under:
-echo %ROOT_DIR%
+echo "%ROOT_DIR%"
 echo ==================================================
 echo.
 
@@ -67,4 +67,5 @@ echo Repos optimized: %REPOS_DONE%
 echo Repos failed   : %REPOS_FAILED%
 echo ==================================================
 pause
+if not "%REPOS_FAILED%"=="0" exit /b 1
 exit /b 0

@@ -5,7 +5,7 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: Description   : Clears common temporary files from the current user temp directory.
 :: Usage         : Run directly to clear user temp files.
 :: Requirements  : Windows CMD
-:: Notes         : Some locked files may be skipped.
+:: Notes         : Asks before deleting. Some locked files may be skipped.
 :: ============================================================
 
 :: Without TEMP the paths below become "\*" and would wipe the drive root.
@@ -18,6 +18,14 @@ if not defined TEMP (
 echo Cleaning user temp directory...
 echo Target: %TEMP%
 echo.
+
+set "CONFIRM="
+set /p "CONFIRM=Delete everything in this folder? (Y/N): "
+if /i not "%CONFIRM%"=="Y" (
+    echo Cancelled. Nothing was deleted.
+    pause
+    exit /b 0
+)
 
 if exist "%TEMP%\*" (
     del /f /q "%TEMP%\*" >nul 2>&1

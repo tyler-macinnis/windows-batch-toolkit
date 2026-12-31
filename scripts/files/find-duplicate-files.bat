@@ -27,7 +27,9 @@ if (-not (Test-Path -LiteralPath $root -PathType Container)) {
     Write-Host "ERROR: Target folder does not exist: $root" -ForegroundColor Red
     exit 1
 }
-$root = (Resolve-Path -LiteralPath $root).ProviderPath.TrimEnd('\')
+$root = (Resolve-Path -LiteralPath $root).ProviderPath
+# Keep the "\" on a drive root: "C:" alone means the current folder on C:.
+if ($root.Length -gt 3) { $root = $root.TrimEnd('\') }
 
 function Format-Size([double]$b) {
     if ($b -ge 1GB) { '{0:N2} GB' -f ($b / 1GB) } elseif ($b -ge 1MB) { '{0:N1} MB' -f ($b / 1MB) } elseif ($b -ge 1KB) { '{0:N1} KB' -f ($b / 1KB) } else { "$b bytes" }

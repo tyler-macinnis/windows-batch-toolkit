@@ -15,7 +15,7 @@ set "WANT=%~1"
 
 if not defined WANT (
     set "WANT=dark"
-    for /f "tokens=3" %%A in ('reg query "%KEY%" /v AppsUseLightTheme 2^>nul ^| find "AppsUseLightTheme"') do (
+    for /f "tokens=3" %%A in ('reg query "%KEY%" /v AppsUseLightTheme 2^>nul ^| findstr "AppsUseLightTheme"') do (
         if "%%A"=="0x0" set "WANT=light"
     )
 )

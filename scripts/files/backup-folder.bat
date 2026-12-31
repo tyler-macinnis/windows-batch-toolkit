@@ -1,5 +1,5 @@
 @echo off
-setlocal EnableExtensions EnableDelayedExpansion
+setlocal EnableExtensions
 
 :: ============================================================
 :: Description   : Backs up one folder to another using robocopy.
@@ -11,6 +11,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 
 set "SOURCE_DIR=%~1"
 set "DEST_DIR=%~2"
+:: Delayed expansion starts only after the arguments are read: it would strip any "!" from them.
+setlocal EnableDelayedExpansion
 
 if "!SOURCE_DIR!"=="" (
     set /P "SOURCE_DIR=Enter source folder: "
@@ -36,6 +38,9 @@ if not exist "!DEST_DIR!" (
     mkdir "!DEST_DIR!"
 )
 
+:: robocopy reads \" as an escaped quote, so double a trailing backslash.
+if "!SOURCE_DIR:~-1!"=="\" set "SOURCE_DIR=!SOURCE_DIR!\"
+if defined DEST_DIR if "!DEST_DIR:~-1!"=="\" set "DEST_DIR=!DEST_DIR!\"
 robocopy "!SOURCE_DIR!" "!DEST_DIR!" /E /R:1 /W:1
 :: robocopy exit codes 8 and above mean some files were not copied.
 if errorlevel 8 (

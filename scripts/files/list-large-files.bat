@@ -16,12 +16,18 @@ if "%TARGET_DIR%"=="" set "TARGET_DIR=%CD%"
 if "%MIN_MB%"=="" set "MIN_MB=100"
 set "OUTPUT_FILE=%~dp0large-files-report.txt"
 
-echo Scanning: %TARGET_DIR%
+if not exist "%TARGET_DIR%" (
+    echo ERROR: Target folder does not exist: "%TARGET_DIR%"
+    pause
+    exit /b 1
+)
+
+echo Scanning: "%TARGET_DIR%"
 echo Minimum Size: %MIN_MB% MB
-echo Output: %OUTPUT_FILE%
+echo Output: "%OUTPUT_FILE%"
 echo.
 
-echo Large files report for %TARGET_DIR% > "%OUTPUT_FILE%"
+echo Large files report for "%TARGET_DIR%" > "%OUTPUT_FILE%"
 echo Minimum size: %MIN_MB% MB >> "%OUTPUT_FILE%"
 echo. >> "%OUTPUT_FILE%"
 

@@ -24,13 +24,13 @@ if not defined DEST set "DEST=%USERPROFILE%\driver-backup"
 
 if not exist "%DEST%\" mkdir "%DEST%"
 if not exist "%DEST%\" (
-    echo ERROR: Could not create folder: %DEST%
+    echo ERROR: Could not create folder: "%DEST%"
     pause
     exit /b 1
 )
 
 echo ==================================================
-echo Exporting drivers to %DEST%
+echo Exporting drivers to "%DEST%"
 echo ==================================================
 echo.
 

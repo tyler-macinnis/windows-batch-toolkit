@@ -1,5 +1,5 @@
 @echo off
-setlocal EnableExtensions EnableDelayedExpansion
+setlocal EnableExtensions
 
 :: ============================================================
 :: Description   : Speaks any text you type using Windows text-to-speech.
@@ -10,6 +10,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: ============================================================
 
 set "MSG=%*"
+:: Delayed expansion starts only after the arguments are read: it would strip any "!" from them.
+setlocal EnableDelayedExpansion
 if "!MSG!"=="" (
     set /P "MSG=Enter text to speak: "
 )
