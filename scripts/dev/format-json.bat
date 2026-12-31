@@ -84,6 +84,10 @@ for ($i = 0; $i -lt $text.Length; $i++) {
     } elseif ($c -eq [char]'"') {
         $inString = $true
         [void]$sb.Append($c)
+    } elseif ($c -eq [char]"'") {
+        # The check above lets single-quoted strings through; this loop can't read them.
+        Write-Host 'ERROR: Invalid JSON. Strings must use double quotes, not single quotes.' -ForegroundColor Red
+        exit 1
     } elseif (-not [char]::IsWhiteSpace($c)) {
         [void]$sb.Append($c)
     }

@@ -12,7 +12,7 @@ setlocal EnableExtensions
 set "REPO_DIR=%~1"
 if not "%REPO_DIR%"=="" (
     if not exist "%REPO_DIR%" (
-        echo ERROR: Directory does not exist: %REPO_DIR%
+        echo ERROR: Directory does not exist: "%REPO_DIR%"
         pause
         exit /b 1
     )

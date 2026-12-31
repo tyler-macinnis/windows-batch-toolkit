@@ -1,5 +1,5 @@
 @echo off
-setlocal EnableExtensions EnableDelayedExpansion
+setlocal EnableExtensions
 
 :: ============================================================
 :: Description   : Runs a traceroute to a target host and saves the output to a file.
@@ -10,6 +10,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: ============================================================
 
 set "TARGET=%~1"
+:: Delayed expansion starts only after the arguments are read: it would strip any "!" from them.
+setlocal EnableDelayedExpansion
 if "!TARGET!"=="" (
     set /P "TARGET=Enter target hostname or IP: "
 )

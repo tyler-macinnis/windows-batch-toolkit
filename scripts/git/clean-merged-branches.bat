@@ -45,7 +45,7 @@ echo Local branches already merged into %BASE%:
 echo.
 set "FOUND=0"
 set "MODE=list"
-for /f "delims=" %%B in ('git branch --merged "%BASE%" --format "%%(refname:short)"') do call :handle "%%B"
+for /f "delims=" %%B in ('git for-each-ref --merged "%BASE%" --format "%%(refname:short)" refs/heads') do call :handle "%%B"
 
 if "%FOUND%"=="0" (
     echo   None. Nothing to clean up.
@@ -66,7 +66,7 @@ if /I not "%CONFIRM%"=="Y" (
 echo.
 set "FAILED=0"
 set "MODE=delete"
-for /f "delims=" %%B in ('git branch --merged "%BASE%" --format "%%(refname:short)"') do call :handle "%%B"
+for /f "delims=" %%B in ('git for-each-ref --merged "%BASE%" --format "%%(refname:short)" refs/heads') do call :handle "%%B"
 
 echo.
 if not "%FAILED%"=="0" (
@@ -84,11 +84,13 @@ set "B=%~1"
 if /i "%B%"=="%BASE%" goto :eof
 if /i "%B%"=="%CURRENT%" goto :eof
 for %%P in (main master develop) do if /i "%B%"=="%%P" goto :eof
-if "%MODE%"=="list" (
-    echo   %B%
-    set /A FOUND+=1
-    goto :eof
-)
+:: No brackets around the echo: a ")" in a branch name would close them early.
+if "%MODE%"=="delete" goto :delete
+echo   %B%
+set /A FOUND+=1
+goto :eof
+
+:delete
 :: -D, not -d: -d checks against HEAD, but --merged already proved the branch is in %BASE%.
 git branch -D "%B%"
 if errorlevel 1 set /A FAILED+=1

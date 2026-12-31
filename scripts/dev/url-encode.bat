@@ -26,7 +26,7 @@ if "%CHOICE%"=="2" set "MODE=decode"
 :check_mode
 if /i not "%MODE%"=="encode" if /i not "%MODE%"=="decode" (
     echo Invalid mode. Use: encode or decode
-    exit /b 1
+    goto :failed
 )
 
 if not defined INPUT (
@@ -35,7 +35,7 @@ if not defined INPUT (
 )
 if not defined INPUT (
     echo No input provided. Exiting.
-    exit /b 1
+    goto :failed
 )
 
 echo.
@@ -43,8 +43,14 @@ if /i "%MODE%"=="encode" (echo Encoded:) else (echo Decoded:)
 
 :: PowerShell prints and copies the result, so CMD never parses it.
 powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; $r = if ($env:MODE -eq 'encode') { [Uri]::EscapeDataString($env:INPUT) } else { [Net.WebUtility]::UrlDecode($env:INPUT) }; $r; Set-Clipboard -Value $r"
-if errorlevel 1 exit /b 1
+if errorlevel 1 goto :failed
 
 echo.
 echo (Copied to clipboard)
+:: Double-clicked (no argument): keep the window open to read the result.
+if "%~1"=="" pause
 exit /b 0
+
+:failed
+if "%~1"=="" pause
+exit /b 1

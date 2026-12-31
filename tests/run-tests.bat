@@ -36,6 +36,8 @@ call :smoke "show-defender-status.bat" "Overall:"
 call :smoke "show-boot-history.bat"    "boot(s) shown"
 call :smoke "show-usb-devices.bat"     "USB drive(s) connected"
 call :smoke "show-display-info.bat"    "monitor(s) connected"
+call :smoke "show-running-services.bat" "SERVICE_NAME"
+call :smoke "show-event-log-errors.bat" "TimeCreated"
 
 :: Other scripts: call :run "<path under scripts>" "<args>" "<expected substring>"
 call :run "dev\convert-epoch.bat" "0"                    "1970-01-01 00:00:00 UTC"
@@ -52,6 +54,7 @@ call :run "fun\roll-dice.bat" "3d1+2"                    "Total: 5"
 call :run "fun\roll-dice.bat" "banana"                   "ERROR"
 call :run "fun\guess-the-number.bat" ""                  "The number was"
 call :run "fun\countdown-timer.bat" "1s"                 "Time's up"
+call :run "network\show-open-ports.bat" ""               "UDP"
 
 :: Git scripts read the repo they run in, so run them from this one.
 pushd "%~dp0.."
@@ -63,6 +66,7 @@ popd
 call :test_clean_merged
 call :test_format_json
 call :test_file_finders
+call :test_trailing_backslash
 
 :: The README total must match the scripts on disk (fix: count-scripts.bat update).
 call :run "..\count-scripts.bat" "" "README total is up to date"
@@ -109,7 +113,8 @@ if errorlevel 1 (
 goto :eof
 
 :: clean-merged-branches deletes data, so test it for real in a throwaway repo:
-:: it must delete merged-b and keep main, develop, the current and the unmerged branch.
+:: it must delete merged-b and "feat(x)" (brackets in a name once broke the script)
+:: and keep main, develop, the current and the unmerged branch.
 :test_clean_merged
 set "REPO=%TEMP%\wbt-clean-merged-%RANDOM%%RANDOM%"
 mkdir "%REPO%" || goto :eof
@@ -119,6 +124,7 @@ git init -q -b main
 %G% commit -q --allow-empty -m init
 git branch merged-a
 git branch merged-b
+git branch "feat(x)"
 git branch develop
 git checkout -q -b unmerged
 %G% commit -q --allow-empty -m work
@@ -161,6 +167,14 @@ if errorlevel 1 (
 ) else (
     echo   PASS: dev\format-json.bat
 )
+> "%DIR%\bad.json" echo {'a':'x, y'}
+call "%~dp0..\scripts\dev\format-json.bat" "%DIR%\bad.json" < nul | findstr /C:"double quotes" >nul
+if errorlevel 1 (
+    echo   FAIL: dev\format-json.bat  ^(single-quoted strings not refused^)
+    set /A FAIL+=1
+) else (
+    echo   PASS: dev\format-json.bat  ^(refuses single-quoted strings^)
+)
 rmdir /s /q "%DIR%"
 goto :eof
 
@@ -189,5 +203,29 @@ if not exist "%DIR%\empty\a\" if exist "%DIR%\empty\c\keep.txt" (
 echo   FAIL: files\find-empty-folders.bat delete  ^(wrong folders left^)
 set /A FAIL+=1
 :file_finders_done
+rmdir /s /q "%DIR%"
+goto :eof
+
+:: find-old-files and backup-folder must accept a folder path that ends in "\"
+:: (as in "D:\"): forfiles and robocopy both misread one.
+:test_trailing_backslash
+set "DIR=%TEMP%\wbt-slash-%RANDOM%%RANDOM%"
+mkdir "%DIR%\src" || goto :eof
+> "%DIR%\src\old.txt" echo old
+powershell -NoProfile -Command "(Get-Item -LiteralPath (Join-Path $env:DIR 'src\old.txt')).LastWriteTime = (Get-Date).AddDays(-400)"
+call "%~dp0..\scripts\files\find-old-files.bat" "%DIR%\src\" 90 < nul | findstr /C:"old.txt" >nul
+if errorlevel 1 (
+    echo   FAIL: files\find-old-files.bat  ^(folder ending in a backslash^)
+    set /A FAIL+=1
+) else (
+    echo   PASS: files\find-old-files.bat  ^(folder ending in a backslash^)
+)
+call "%~dp0..\scripts\files\backup-folder.bat" "%DIR%\src\" "%DIR%\dst\" < nul >nul
+if exist "%DIR%\dst\old.txt" (
+    echo   PASS: files\backup-folder.bat  ^(folders ending in a backslash^)
+) else (
+    echo   FAIL: files\backup-folder.bat  ^(folders ending in a backslash^)
+    set /A FAIL+=1
+)
 rmdir /s /q "%DIR%"
 goto :eof

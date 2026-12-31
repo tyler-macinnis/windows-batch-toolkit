@@ -13,14 +13,14 @@ set "ROOT_DIR=%~1"
 if "%ROOT_DIR%"=="" set "ROOT_DIR=%CD%"
 
 if not exist "%ROOT_DIR%" (
-    echo ERROR: Directory does not exist: %ROOT_DIR%
+    echo ERROR: Directory does not exist: "%ROOT_DIR%"
     pause
     exit /b 1
 )
 
 echo ==================================================
 echo Pulling updates for all repos under:
-echo %ROOT_DIR%
+echo "%ROOT_DIR%"
 echo ==================================================
 echo.
 
@@ -28,6 +28,7 @@ set "REPOS_FOUND=0"
 set "REPOS_UPDATED=0"
 set "REPOS_UP_TO_DATE=0"
 set "REPOS_SKIPPED=0"
+set "REPOS_FAILED=0"
 
 :: Wildcard on purpose: a plain "\.git" path lists the inside of .git when the root is itself a repo.
 for /F "usebackq delims=" %%D in (`dir /AD /B /S "%ROOT_DIR%\*.git" 2^>nul`) do (
@@ -91,6 +92,7 @@ if errorlevel 1 (
 git fetch --quiet --recurse-submodules
 if errorlevel 1 (
     echo WARNING: Fetch failed.
+    set /A REPOS_FAILED+=1
     set /A REPOS_SKIPPED+=1
     set "SKIPPED_REPO_!REPOS_SKIPPED!=%~1"
     popd
@@ -115,6 +117,7 @@ echo Pulling latest changes...
 git pull --recurse-submodules
 if errorlevel 1 (
     echo WARNING: Pull failed or had conflicts.
+    set /A REPOS_FAILED+=1
     set /A REPOS_SKIPPED+=1
     set "SKIPPED_REPO_!REPOS_SKIPPED!=%~1"
     popd
@@ -164,4 +167,5 @@ if !REPOS_SKIPPED! GTR 0 (
 )
 
 pause
+if not "%REPOS_FAILED%"=="0" exit /b 1
 exit /b 0

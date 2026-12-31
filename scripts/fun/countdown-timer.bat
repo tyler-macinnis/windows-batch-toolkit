@@ -22,7 +22,11 @@ set "MESSAGE=%~2"
 
 set "SELF=%~f0"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content -Raw -LiteralPath $env:SELF)"
-exit /b %ERRORLEVEL%
+set "RC=%ERRORLEVEL%"
+
+:: Double-clicked (no argument): keep the window open to read the result.
+if "%~1"=="" pause
+exit /b %RC%
 
 : end batch / begin PowerShell #>
 

@@ -1,5 +1,5 @@
 @echo off
-setlocal EnableExtensions EnableDelayedExpansion
+setlocal EnableExtensions
 
 :: ============================================================
 :: Description   : Calculates hash of a file (MD5, SHA1, SHA256).
@@ -11,21 +11,21 @@ setlocal EnableExtensions EnableDelayedExpansion
 set "FILE_PATH=%~1"
 set "ALGORITHM=%~2"
 
-if "%FILE_PATH%"=="" (
+if not defined FILE_PATH (
     echo Enter file path:
     set /p "FILE_PATH="
 )
 :: Drag-and-drop into the prompt adds quotes; strip them.
-if defined FILE_PATH set "FILE_PATH=!FILE_PATH:"=!"
+if defined FILE_PATH set "FILE_PATH=%FILE_PATH:"=%"
 
-if "%FILE_PATH%"=="" (
+if not defined FILE_PATH (
     echo No file specified. Exiting.
-    exit /b 1
+    goto :failed
 )
 
 if not exist "%FILE_PATH%" (
-    echo File not found: %FILE_PATH%
-    exit /b 1
+    echo File not found: "%FILE_PATH%"
+    goto :failed
 )
 
 if "%ALGORITHM%"=="" set "ALGORITHM=SHA256"
@@ -34,7 +34,7 @@ if "%ALGORITHM%"=="" set "ALGORITHM=SHA256"
 set "ALGORITHM=%ALGORITHM: =%"
 
 echo.
-echo File: %FILE_PATH%
+echo File: "%FILE_PATH%"
 echo Algorithm: %ALGORITHM%
 echo.
 
@@ -46,7 +46,7 @@ for /f "skip=1 tokens=*" %%H in ('certutil -hashfile "%FILE_PATH%" %ALGORITHM% 2
 
 echo Failed to calculate hash. Check if algorithm is valid.
 echo Valid algorithms: MD5, SHA1, SHA256, SHA384, SHA512
-exit /b 1
+goto :failed
 
 :got_hash
 :: Remove spaces from hash
@@ -56,7 +56,7 @@ set "HASH=%HASH: =%"
 echo %HASH% | findstr /i "certutil" >nul
 if %ERRORLEVEL%==0 (
     echo Failed to parse hash output.
-    exit /b 1
+    goto :failed
 )
 
 echo %HASH%
@@ -64,4 +64,10 @@ echo %HASH%| clip
 
 echo.
 echo (Copied to clipboard)
+:: Double-clicked (no argument): keep the window open to read the result.
+if "%~1"=="" pause
 exit /b 0
+
+:failed
+if "%~1"=="" pause
+exit /b 1

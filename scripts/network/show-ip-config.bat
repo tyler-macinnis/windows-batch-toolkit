@@ -11,7 +11,7 @@ setlocal EnableExtensions
 set "OUTPUT_FILE=%~dp0ipconfig-output.txt"
 
 echo Saving IP configuration to:
-echo %OUTPUT_FILE%
+echo "%OUTPUT_FILE%"
 echo.
 
 ipconfig /all > "%OUTPUT_FILE%"

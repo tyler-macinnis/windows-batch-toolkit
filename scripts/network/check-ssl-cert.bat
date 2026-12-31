@@ -21,12 +21,16 @@ set "TARGET=%~1"
 
 set "SELF=%~f0"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content -Raw -LiteralPath $env:SELF)"
-exit /b %ERRORLEVEL%
+set "RC=%ERRORLEVEL%"
+
+:: Double-clicked (no argument): keep the window open to read the result.
+if "%~1"=="" pause
+exit /b %RC%
 
 : end batch / begin PowerShell #>
 
 $t = "$env:TARGET".Trim().Trim('"').Trim()
-if (-not $t) { $t = (Read-Host 'Host (example.com or example.com:8443)').Trim() }
+if (-not $t) { $t = "$(Read-Host 'Host (example.com or example.com:8443)')".Trim() }
 
 # Accept a URL: drop the scheme, path and any user info.
 $t = $t -replace '^[a-z][a-z0-9+.-]*://', '' -replace '[/?#].*$', '' -replace '^.*@', ''

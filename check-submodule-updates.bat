@@ -72,6 +72,7 @@ echo ==================================================
 
 popd
 pause
+if not "%MODULES_FAILED%"=="0" exit /b 1
 exit /b 0
 
 :maybe_check_submodule

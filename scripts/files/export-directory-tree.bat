@@ -15,8 +15,14 @@ set "OUTPUT_FILE=%~2"
 if "%TARGET_DIR%"=="" set "TARGET_DIR=%CD%"
 if "%OUTPUT_FILE%"=="" set "OUTPUT_FILE=%~dp0directory-tree.txt"
 
-echo Target Folder: %TARGET_DIR%
-echo Output File  : %OUTPUT_FILE%
+if not exist "%TARGET_DIR%" (
+    echo ERROR: Target folder does not exist: "%TARGET_DIR%"
+    pause
+    exit /b 1
+)
+
+echo Target Folder: "%TARGET_DIR%"
+echo Output File  : "%OUTPUT_FILE%"
 echo.
 
 tree "%TARGET_DIR%" /F /A > "%OUTPUT_FILE%"

@@ -13,7 +13,8 @@ echo Open / Listening Ports
 echo ==================================================
 echo.
 
-netstat -ano | findstr /R "LISTENING"
+:: UDP has no LISTENING state, so match those lines by protocol.
+netstat -ano | findstr /C:"LISTENING" /C:"UDP"
 
 echo.
 echo Tip: Cross-reference PIDs using Task Manager or:

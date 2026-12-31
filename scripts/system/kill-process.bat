@@ -1,5 +1,5 @@
 @echo off
-setlocal EnableExtensions EnableDelayedExpansion
+setlocal EnableExtensions
 
 :: ============================================================
 :: Description   : Terminates a running process by name.
@@ -11,6 +11,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: ============================================================
 
 set "PROCESS_NAME=%~1"
+:: Delayed expansion starts only after the arguments are read: it would strip any "!" from them.
+setlocal EnableDelayedExpansion
 if "!PROCESS_NAME!"=="" (
     set /P "PROCESS_NAME=Enter process name (e.g., notepad.exe): "
 )
@@ -23,7 +25,7 @@ if "!PROCESS_NAME!"=="" (
 echo Attempting to terminate: !PROCESS_NAME!
 echo.
 
-tasklist /FI "IMAGENAME eq !PROCESS_NAME!" 2>nul | find /I "!PROCESS_NAME!" >nul
+tasklist /FI "IMAGENAME eq !PROCESS_NAME!" 2>nul | findstr /I /C:"!PROCESS_NAME!" >nul
 if errorlevel 1 (
     echo Process not found: !PROCESS_NAME!
     pause

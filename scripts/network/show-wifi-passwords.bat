@@ -8,6 +8,13 @@ setlocal EnableExtensions EnableDelayedExpansion
 :: Notes         : Passwords are stored in plain text in the output. Handle with care.
 :: ============================================================
 
+net session >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Run as Administrator.
+    pause
+    exit /b 1
+)
+
 echo ==================================================
 echo Wi-Fi Profile Passwords
 echo ==================================================

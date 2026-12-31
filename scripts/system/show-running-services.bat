@@ -13,7 +13,8 @@ echo Running Windows Services
 echo ==================================================
 echo.
 
-sc query type= all state= running | findstr /R "SERVICE_NAME DISPLAY_NAME"
+:: No state= option: sc lists running services by default and rejects "state= running".
+sc query type= all | findstr /R "SERVICE_NAME DISPLAY_NAME"
 
 echo.
 pause
